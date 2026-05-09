@@ -1,0 +1,148 @@
+### 1. Ajouter la catégorie Montres
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{
+  "name": "Montres"
+}
+
+### 2. Ajouter la catégorie Lunettes de soleil
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{
+  "name": "Lunettes de soleil"
+}
+
+### 3. Ajouter la catégorie Sacs pour femmes
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{
+  "name": "Sacs pour femmes"
+}
+
+### 4. Vérifier que tout est bien enregistré ! (Voir toutes les catégories)
+GET http://localhost:8080/api/categories
+
+### 5. Ajouter une Montre (Lien avec la catégorie 1)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "Montre Classique Or",
+  "price": 149.99,
+  "category": {
+    "id": 1
+  }
+}
+
+### 6. Ajouter des Lunettes de soleil (Lien avec la catégorie 2)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "Lunettes Aviator Vintage",
+  "price": 59.50,
+  "category": {
+    "id": 2
+  }
+}
+
+### 7. Ajouter un Sac pour femmes (Lien avec la catégorie 3)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "Sac en Cuir Noir Élégant",
+  "price": 89.00,
+  "category": {
+    "id": 3
+  }
+}
+
+### 8. Vérifier la liste complète de tes produits !
+GET http://localhost:8080/api/products
+
+### 9. Voir UNIQUEMENT les Montres (Catégorie 1)
+GET http://localhost:8080/api/products/category/1
+
+### 10. Rechercher un produit (On tape "cuir" dans la barre de recherche)
+GET http://localhost:8080/api/products/search?keyword=cuir
+
+### 11. Ajouter une montre de luxe complète (Lien avec catégorie 1)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "Montre Chronographe Argent",
+  "price": 299.99,
+  "description": "Montre en acier inoxydable, résistante à l'eau jusqu'à 50m.",
+  "imageUrl": "assets/images/montre-argent.jpg",
+  "stock": 15,
+  "category": {
+    "id": 1
+  }
+}
+
+### 12. Vérifier la liste complète pour voir les nouveaux détails
+GET http://localhost:8080/api/products
+
+### 13. Modifier le prix du sac (Disons que c'est l'ID numéro 3, à vérifier selon ta base)
+PUT http://localhost:8080/api/products/3
+Content-Type: application/json
+
+{
+  "name": "Sac en Cuir Noir Élégant",
+  "price": 75.00,
+  "description": "Nouveau prix en promotion !",
+  "imageUrl": "assets/images/sac-noir.jpg",
+  "stock": 5
+}
+
+### 14. Supprimer un produit (ex: on supprime le produit avec l'ID 1)
+DELETE http://localhost:8080/api/products/1
+
+### 15. Vérifier que tout a bien marché !
+GET http://localhost:8080/api/products
+
+### 16. Voir le panier du client numéro 1 (Il va se créer tout seul s'il est vide !)
+GET http://localhost:8080/api/cart/1
+
+### 17. Le client ajoute 2 Lunettes de soleil (Vérifie que l'ID 2 correspond bien aux lunettes chez toi)
+POST http://localhost:8080/api/cart/1/add?productId=2&quantity=2
+
+### 18. Le client ajoute 1 Sac pour femmes (ID 3 normalement)
+POST http://localhost:8080/api/cart/1/add?productId=3&quantity=1
+
+### 19. Le client a cliqué une 2ème fois sur le Sac par erreur (Ajoute +1 à la quantité)
+POST http://localhost:8080/api/cart/1/add?productId=3&quantity=1
+
+### 20. Vérification finale : Voir le contenu total du panier 1
+GET http://localhost:8080/api/cart/1
+
+### 21. Inscription d'un nouveau client
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Salma",
+  "lastName": "Toufga",
+  "email": "salma@estore.com",
+  "password": "Salma124578@"
+}
+
+### 22. Test de connexion réussie (Le mot de passe est bon)
+POST http://localhost:8080/api/users/login?email=salma@estore.com&password=password123
+
+### 23. Vérifions d'abord que le panier 1 n'est pas vide (Sinon, refais les requêtes 17 et 18 pour y remettre des lunettes et sacs)
+GET http://localhost:8080/api/cart/1
+
+### 24. LA VALIDATION : On transforme le panier 1 en commande pour le client 1 (Salma)
+POST http://localhost:8080/api/orders/place?userId=1&cartId=1
+
+### 25. Vérification 1 : Voir la facture officielle avec le prix total (Historique du client)
+GET http://localhost:8080/api/orders/user/1
+
+### 26. Vérification 2 : Le panier doit maintenant être VIDE (prêt pour un prochain achat)
+GET http://localhost:8080/api/cart/1
